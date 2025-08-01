@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modeling Platform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #222; color: white;
+      padding: 1em; text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      margin-top: 1em;
+    }
+    nav button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .tab {
+      display: none;
+      padding: 2em;
+      background: white;
+      max-width: 600px;
+      margin: auto;
+    }
+    .visible {
+      display: block;
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .history {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Model & Agency Connect</h1>
+</header>
+
+<nav>
+  <button onclick="showTab('models')">Models</button>
+  <button onclick="showTab('agencies')">Agencies</button>
+</nav>
+
+<div id="models" class="tab visible">
+  <h2>Search for Agencies</h2>
+  <input type="text" id="modelSearch" placeholder="Search agencies..." oninput="updateHistory('modelSearch')">
+  <div class="history" id="modelHistory"></div>
+</div>
+
+<div id="agencies" class="tab">
+  <h2>Search for Models</h2>
+  <input type="text" id="agencySearch" placeholder="Search models..." oninput="updateHistory('agencySearch')">
+  <div class="history" id="agencyHistory"></div>
+</div>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('visible'));
+    document.getElementById(tab).classList.add('visible');
+  }
+
+  function updateHistory(inputId) {
+    const input = document.getElementById(inputId);
+    const historyId = inputId === 'modelSearch' ? 'modelHistory' : 'agencyHistory';
+    const historyDiv = document.getElementById(historyId);
+    let history = JSON.parse(localStorage.getItem(historyId)) || [];
+    const value = input.value.trim();
+    if (value && !history.includes(value)) {
+      history.unshift(value);
+      if (history.length > 5) history.pop();
+      localStorage.setItem(historyId, JSON.stringify(history));
+    }
+    historyDiv.innerHTML = "<strong>Recent searches:</strong> " + history.slice(0, 5).join(", ");
+  }
+</script>
+
+</body>
+</html>
