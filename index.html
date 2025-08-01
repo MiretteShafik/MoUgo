@@ -2,91 +2,598 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Modeling Platform</title>
+  <title>MoUgo - Modeling Agency Hub</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 0; padding: 0;
-      background: #f5f5f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
     }
     header {
-      background: #222; color: white;
-      padding: 1em; text-align: center;
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 1.5em;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
     }
-    nav {
+    .header-buttons {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .header-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    .contact-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .create-profile-btn {
+      background: #FFD700;
+      color: #333;
+      font-weight: 600;
+    }
+    .header-btn:hover {
+      transform: translateY(-2px);
+    }
+    .contact-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .create-profile-btn:hover {
+      background: #FFC000;
+      box-shadow: 0 4px 8px rgba(255, 200, 0, 0.3);
+    }
+    .logo {
+      font-size: 3.2em;
+      font-weight: 700;
+      color: #FFD700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+    .logo::after {
+      content: "MoUGo";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      transform: scaleY(-0.4) translateY(-5px);
+      opacity: 0.5;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: blur(1px);
+    }
+    .tagline {
+      font-size: 1.5em;
+      font-weight: 300;
+      margin-top: 10px;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.9);
+    }
+    .tagline strong {
+      color: #FFD700;
+      font-weight: 400;
+    }
+    .welcome-section {
+      text-align: center;
+      background: rgba(255, 244, 230, 0.9);
+      padding: 2em;
+      margin: 20px auto;
+      max-width: 900px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .welcome-section h2 {
+      color: #b8860b;
+      margin-top: 0;
+    }
+    .nav-tabs {
       display: flex;
       justify-content: center;
-      margin-top: 1em;
+      background: #fff;
+      padding: 1em;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
-    nav button {
-      padding: 10px 20px;
+    .nav-tabs button {
+      padding: 12px 25px;
       margin: 0 10px;
       font-size: 16px;
       cursor: pointer;
-    }
-    .tab {
-      display: none;
-      padding: 2em;
-      background: white;
-      max-width: 600px;
-      margin: auto;
-    }
-    .visible {
-      display: block;
-    }
-    input[type="text"] {
-      width: 80%;
-      padding: 10px;
-      margin: 10px 0;
-    }
-    .history {
-      font-size: 14px;
+      background: none;
+      border: none;
+      font-weight: 600;
       color: #555;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+    .nav-tabs button.active {
+      background: linear-gradient(to right, #FFD700, #FFC000);
+      color: #333;
+      box-shadow: 0 4px 8px rgba(255, 200, 0, 0.2);
+    }
+    .nav-tabs button:hover {
+      background: rgba(0,0,0,0.05);
+    }
+    .search-container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 50px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      background: rgba(255,255,255,0.95);
+      transition: all 0.3s ease;
+    }
+    .search-bar:focus {
+      outline: none;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      border-color: #FFD700;
+    }
+    .search-bar::placeholder {
+      color: #999;
+    }
+    .ai-search-tag {
+      display: inline-block;
+      background: #f0f0f0;
+      color: #555;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .profiles-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .profile-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .profile-card:hover {
+      transform: translateY(-5px);
+    }
+    .profile-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .profile-info {
+      padding: 20px;
+    }
+    .profile-name {
+      font-size: 1.4em;
+      margin: 0 0 5px 0;
+      color: #333;
+    }
+    .profile-title {
+      color: #b8860b;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    .profile-details {
+      margin-bottom: 15px;
+    }
+    .profile-details p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .profile-details strong {
+      color: #333;
+    }
+    .profile-contact {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(to right, #FFD700, #FFC000);
+      color: #333;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .profile-contact:hover {
+      box-shadow: 0 4px 10px rgba(255, 200, 0, 0.3);
+    }
+    .contract-container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .contract-tier {
+      margin-bottom: 25px;
+      padding: 20px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 5px solid;
+      transition: transform 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    .contract-tier:hover {
+      transform: translateY(-3px);
+    }
+    .tier-1 {
+      border-color: #4CAF50;
+      background: linear-gradient(to right, rgba(76, 175, 80, 0.03), rgba(255, 255, 255, 0.95));
+    }
+    .tier-2 {
+      border-color: #2196F3;
+      background: linear-gradient(to right, rgba(33, 150, 243, 0.03), rgba(255, 255, 255, 0.95));
+    }
+    .tier-3 {
+      border-color: #FF9800;
+      background: linear-gradient(to right, rgba(255, 152, 0, 0.03), rgba(255, 255, 255, 0.95));
+    }
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .tier-title {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #333;
+    }
+    .tier-fee {
+      font-size: 1.4em;
+      font-weight: 700;
+      padding: 5px 15px;
+      border-radius: 20px;
+      color: white;
+    }
+    .fee-5 {
+      background: #4CAF50;
+    }
+    .fee-10 {
+      background: #2196F3;
+    }
+    .fee-15 {
+      background: #FF9800;
+    }
+    .tier-features {
+      padding-left: 20px;
+    }
+    .tier-features li {
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .tier-features li:before {
+      content: "•";
+      color: #FFD700;
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+    .platform-benefits {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      border: 1px dashed #ddd;
+    }
+    .platform-benefits h4 {
+      color: #555;
+      margin-top: 0;
+    }
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      min-width: 200px;
+    }
+    .btn-primary {
+      background: linear-gradient(to right, #FFD700, #FFC000);
+      color: #333;
+      box-shadow: 0 4px 15px rgba(255, 200, 0, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 200, 0, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.05);
+      color: #333;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .btn-secondary:hover {
+      background: rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+    footer {
+      text-align: center;
+      padding: 2em;
+      margin-top: 50px;
+      background: rgba(0, 0, 0, 0.8);
+      color: rgba(255,255,255,0.7);
+    }
+    .copyright {
+      margin-top: 20px;
+      font-size: 0.9em;
+    }
+    .hidden {
+      display: none;
+    }
+    .egp-currency::after {
+      content: " EGP";
+      font-size: 0.9em;
     }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Model & Agency Connect</h1>
+  <div class="header-buttons">
+    <a href="mailto:contact@mougo.com" class="header-btn contact-btn">Contact Us</a>
+    <a href="#create-profile" class="header-btn create-profile-btn">Create Profile</a>
+  </div>
+  <div class="logo">MoUGo</div>
+  <div class="tagline">Your Business will <strong>be on the GO</strong></div>
 </header>
 
-<nav>
-  <button onclick="showTab('models')">Models</button>
+<div class="welcome-section">
+  <h2>Welcome to MoUGo</h2>
+  <p>MoUGo is your bridge between top talent and leading modeling agencies. Whether you're a model looking for representation or an agency scouting new talent, our platform helps you connect, collaborate, and grow professionally — all in one place.</p>
+</div>
+
+<div class="nav-tabs">
+  <button class="active" onclick="showTab('models')">Models</button>
   <button onclick="showTab('agencies')">Agencies</button>
-</nav>
-
-<div id="models" class="tab visible">
-  <h2>Search for Agencies</h2>
-  <input type="text" id="modelSearch" placeholder="Search agencies..." oninput="updateHistory('modelSearch')">
-  <div class="history" id="modelHistory"></div>
+  <button onclick="showTab('contract')">Contract Terms</button>
 </div>
 
-<div id="agencies" class="tab">
-  <h2>Search for Models</h2>
-  <input type="text" id="agencySearch" placeholder="Search models..." oninput="updateHistory('agencySearch')">
-  <div class="history" id="agencyHistory"></div>
+<div id="search-container" class="search-container">
+  <input type="text" class="search-bar" placeholder="Search with AI Smart Search... <span class='ai-search-tag'>AI Powered</span>" oninput="performAISearch(this.value)">
 </div>
+
+<div id="models" class="profiles-container">
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="Sarah Johnson">
+    <div class="profile-info">
+      <h3 class="profile-name">Sarah Johnson</h3>
+      <div class="profile-title">Fashion Model</div>
+      <div class="profile-details">
+        <p><strong>Age:</strong> 22</p>
+        <p><strong>Height:</strong> 178cm</p>
+        <p><strong>Location:</strong> Cairo, Egypt</p>
+        <p><strong>Rate:</strong> <span class="egp-currency">15,000</span>/day</p>
+        <p><strong>Specialties:</strong> Runway, Commercial, Editorial</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Sarah</a>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="Michael Chen">
+    <div class="profile-info">
+      <h3 class="profile-name">Michael Chen</h3>
+      <div class="profile-title">Fitness Model</div>
+      <div class="profile-details">
+        <p><strong>Age:</strong> 26</p>
+        <p><strong>Height:</strong> 185cm</p>
+        <p><strong>Location:</strong> Alexandria, Egypt</p>
+        <p><strong>Rate:</strong> <span class="egp-currency">12,000</span>/day</p>
+        <p><strong>Specialties:</strong> Fitness, Swimwear, Athleisure</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Michael</a>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="Amina Hassan">
+    <div class="profile-info">
+      <h3 class="profile-name">Amina Hassan</h3>
+      <div class="profile-title">Commercial Model</div>
+      <div class="profile-details">
+        <p><strong>Age:</strong> 24</p>
+        <p><strong>Height:</strong> 172cm</p>
+        <p><strong>Location:</strong> Giza, Egypt</p>
+        <p><strong>Rate:</strong> <span class="egp-currency">10,000</span>/day</p>
+        <p><strong>Specialties:</strong> Beauty, Lifestyle, Product</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Amina</a>
+    </div>
+  </div>
+</div>
+
+<div id="agencies" class="profiles-container hidden">
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="Elite Models Egypt">
+    <div class="profile-info">
+      <h3 class="profile-name">Elite Models Egypt</h3>
+      <div class="profile-title">Modeling Agency</div>
+      <div class="profile-details">
+        <p><strong>Location:</strong> Cairo, Egypt</p>
+        <p><strong>Founded:</strong> 2010</p>
+        <p><strong>Specialties:</strong> Fashion, Runway, Commercial</p>
+        <p><strong>Commission:</strong> 15% (MoUGo Managed Tier)</p>
+        <p><strong>Models Represented:</strong> 150+</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Agency</a>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="NextGen Talent">
+    <div class="profile-info">
+      <h3 class="profile-name">NextGen Talent</h3>
+      <div class="profile-title">Model Management</div>
+      <div class="profile-details">
+        <p><strong>Location:</strong> Alexandria, Egypt</p>
+        <p><strong>Founded:</strong> 2015</p>
+        <p><strong>Specialties:</strong> New Faces, Digital, Influencers</p>
+        <p><strong>Commission:</strong> 10% (Platform-Mediated Tier)</p>
+        <p><strong>Models Represented:</strong> 80+</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Agency</a>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="profile-img" alt="Urban Faces">
+    <div class="profile-info">
+      <h3 class="profile-name">Urban Faces</h3>
+      <div class="profile-title">Talent Agency</div>
+      <div class="profile-details">
+        <p><strong>Location:</strong> Giza, Egypt</p>
+        <p><strong>Founded:</strong> 2018</p>
+        <p><strong>Specialties:</strong> Streetwear, Urban, Commercial</p>
+        <p><strong>Commission:</strong> 5% (Basic Connection Tier)</p>
+        <p><strong>Models Represented:</strong> 60+</p>
+      </div>
+      <a href="#" class="profile-contact">Contact Agency</a>
+    </div>
+  </div>
+</div>
+
+<div id="contract" class="contract-container hidden">
+  <div class="contract-tier tier-1">
+    <div class="tier-header">
+      <div class="tier-title">Basic Connection (Outside Platform)</div>
+      <div class="tier-fee fee-5">5% Fee</div>
+    </div>
+    <ul class="tier-features">
+      <li><strong>Both parties pay 5%</strong> of contract value</li>
+      <li>Initial contact made through MoUGo platform</li>
+      <li>Subsequent communication and payments handled privately</li>
+      <li>Basic profile verification only</li>
+      <li>No contract management support</li>
+      <li>Example: For a <span class="egp-currency">10,000</span> job, fee would be <span class="egp-currency">500</span> from each party</li>
+    </ul>
+  </div>
+
+  <div class="contract-tier tier-2">
+    <div class="tier-header">
+      <div class="tier-title">Platform-Mediated Collaboration</div>
+      <div class="tier-fee fee-10">10% Fee</div>
+    </div>
+    <ul class="tier-features">
+      <li><strong>Both parties pay 10%</strong> of contract value</li>
+      <li>All communication through MoUGo messaging system</li>
+      <li>Basic dispute resolution support</li>
+      <li>Verified payment tracking</li>
+      <li>Standard contract templates</li>
+      <li>Performance feedback system</li>
+      <li>Example: For a <span class="egp-currency">10,000</span> job, fee would be <span class="egp-currency">1,000</span> from each party</li>
+    </ul>
+  </div>
+
+  <div class="contract-tier tier-3">
+    <div class="tier-header">
+      <div class="tier-title">Full-Service Managed Partnership</div>
+      <div class="tier-fee fee-15">15% Fee</div>
+    </div>
+    <ul class="tier-features">
+      <li><strong>Both parties pay 15%</strong> of contract value</li>
+      <li>End-to-end platform management</li>
+      <li>Escrow payment protection</li>
+      <li>Custom legal contract drafting</li>
+      <li>Dedicated account manager</li>
+      <li>Premium dispute resolution</li>
+      <li>Financial reporting and analytics</li>
+      <li>Example: For a <span class="egp-currency">10,000</span> job, fee would be <span class="egp-currency">1,500</span> from each party</li>
+    </ul>
+  </div>
+
+  <div class="platform-benefits">
+    <h4>Why Choose Higher Service Tiers?</h4>
+    <p>Our platform provides increasing levels of protection and services to ensure successful collaborations. Higher tiers include payment protection, legal safeguards, and dedicated support to handle all aspects of your professional engagements.</p>
+  </div>
+
+  <div class="action-buttons">
+    <a href="#" class="btn btn-primary" onclick="alert('Redirecting to complete contract terms')">View Complete Agreement</a>
+    <a href="mailto:contact@mougo.com" class="btn btn-secondary">Contact Us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="copyright">
+    &copy; 2025 MoUGo. All rights reserved. | Designed for the modeling industry
+  </div>
+</footer>
 
 <script>
-  function showTab(tab) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('visible'));
-    document.getElementById(tab).classList.add('visible');
+  function showTab(tabName) {
+    document.querySelectorAll('.nav-tabs button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    document.getElementById('models').classList.add('hidden');
+    document.getElementById('agencies').classList.add('hidden');
+    document.getElementById('contract').classList.add('hidden');
+    document.getElementById(tabName).classList.remove('hidden');
+    
+    if (tabName === 'models' || tabName === 'agencies') {
+      document.getElementById('search-container').style.display = 'block';
+    } else {
+      document.getElementById('search-container').style.display = 'none';
+    }
   }
 
-  function updateHistory(inputId) {
-    const input = document.getElementById(inputId);
-    const historyId = inputId === 'modelSearch' ? 'modelHistory' : 'agencyHistory';
-    const historyDiv = document.getElementById(historyId);
-    let history = JSON.parse(localStorage.getItem(historyId)) || [];
-    const value = input.value.trim();
-    if (value && !history.includes(value)) {
-      history.unshift(value);
-      if (history.length > 5) history.pop();
-      localStorage.setItem(historyId, JSON.stringify(history));
-    }
-    historyDiv.innerHTML = "<strong>Recent searches:</strong> " + history.slice(0, 5).join(", ");
+  function performAISearch(query) {
+    const cards = document.querySelectorAll('.profile-card');
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (query.length > 0 && text.includes(query.toLowerCase())) {
+        card.style.boxShadow = '0 5px 20px rgba(255, 200, 0, 0.4)';
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        card.style.boxShadow = '0 5px 15px rgba(0,0,0,0.08)';
+      }
+    });
   }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('models').classList.remove('hidden');
+  });
+
+  document.querySelectorAll('[href="#create-profile"]').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Create profile form would open here in the full implementation.\n\nThis would allow models/agencies to sign up and create their profiles.');
+    });
+  });
 </script>
 
 </body>
